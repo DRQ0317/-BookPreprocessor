@@ -1,0 +1,30 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Runtime data and generated book artifacts
+work/
+output/
+*.db
+*.db-wal
+*.db-shm
+*.pdf
+*.jsonl
+
+# Build and packaging output
+build/
+dist/
+*.spec.bak
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+

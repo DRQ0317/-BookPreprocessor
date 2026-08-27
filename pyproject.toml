@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "book-preprocessor"
+version = "0.1.0"
+description = "Offline scanned-book preprocessing and auditable HCM-RAG bundle export"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "PyMuPDF>=1.24,<2",
+  "numpy>=1.24,<2",
+  "pydantic>=2.7,<3",
+  "rapidocr-onnxruntime>=1.4,<2",
+  "opencv-python-headless>=4.9,<5",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.7,<7"]
+dev = ["pytest>=8,<9", "ruff>=0.6,<1", "mypy>=1.11,<2", "pyinstaller>=6.10,<7"]
+
+[project.scripts]
+book-preprocessor = "book_preprocessor.cli:main"
+book-preprocessor-gui = "book_preprocessor.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/book_preprocessor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+ignore = ["BLE001", "SIM113"]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["book_preprocessor"]
+ignore_missing_imports = true
+files = ["src/book_preprocessor"]
